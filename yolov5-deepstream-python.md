@@ -155,7 +155,7 @@
 - 启动 client.py脚本读取目标检测数据并打印出来
 > python2 client.py
 > 正常运行时如下图所示：
-![enter image description here](https://img-blog.csdnimg.cn/20210730112433822.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
+![enter image description here](https://img-blog.csdnimg.cn/20210730113208984.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
 
 ###  ２.运行yolov5s.engine引擎测试视频文件夹video内的视频文件内的视频
 > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
