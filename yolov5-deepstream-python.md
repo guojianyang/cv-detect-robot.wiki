@@ -152,17 +152,11 @@
 > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
 > deepstream-app -c deepstream_app_number_sv30.txt
 - 正常运行`number_v30.engine`引擎后，会出现实时检测数字的视频流，在命令框里可看到运行帧率(FPS)
-- 在启动ros节点前，先建立一个连接到~/boxes_ws/src/darknet_ros_msgs的软连接，以便导入相关话题消息
- > ln -s ~/boxes_ws/src/ darknet_ros_msgs  /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros/
- - 建立软连接后，即可运行client_ros.py文件(一定要用python2去运行python文件)
- >  先按　`ctrl + alt +t` 进入终端,运行`roscore`
- > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
- > python2 clieny_ros.py
- - 若client_ros.py文件正常运行，命令框中会出现相应实时数据，该实时数据只是打印出来而已，并没有发布到ros topic中，可通过`ros topic list`命令查看是否有`boundingboxes_tensor`话题名称（正常情况下肯定有），再通过`ros topic echo /boundingboxes_tensor`去查看话题内容。
- > ros topic list 
- > ros topic echo /boundingboxes_tensor
- - 出现下图所示，说明运行成功
-![enter image description here](https://img-blog.csdnimg.cn/20210729165855609.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
+- 启动 client.py脚本读取目标检测数据并打印出来
+> python2 client.py
+> 正常运行时如下图所示：
+![enter image description here](https://img-blog.csdnimg.cn/20210730112433822.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
+
 ###  ２.运行yolov5s.engine引擎测试视频文件夹video内的视频文件内的视频
 > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
 > deepstream-app -c deepstream_app_config.txt
