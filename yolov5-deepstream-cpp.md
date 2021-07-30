@@ -97,7 +97,7 @@
  5. **yolov5-ros文件夹下的内容如下图所示：**
 
 
- ![yolov5-ros-deepstream-dir](https://img-blog.csdnimg.cn/20210729113434540.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
+ ![yolov5-ros-deepstream-dir](https://img-blog.csdnimg.cn/2021073014310356.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
  - 文件夹下内容相关解释如下:
 
 >vdsinfer_custom_impl_Yolo--------------------------存放yolov5-ros-deepstream子项目的源码及被编译文件夹
@@ -118,21 +118,28 @@
 
 >number_v30.txt----------------------------------------自定义的数字检测引擎number_v30.engnin的标签配置文件 
 
->yolov5s.engine------------------------------------------yolov5s.pt模型的引擎文件
-
->number_v30.engine------------------------------------number_v30s.pt模型的引擎文件
+> download_engine.txt----------------------------------通过里面的链接下载“number_v30.engnine”和“yolov5s.engine”
 
 >source1_csi_dec_infer_yolov5.txt--------------------启动csi摄像头实时检测
 
 >source1_usb_dec_infer_yolov5.txt--------------------启动csi摄像头实时检测
 
- 6. **编译yolov5-ros-deepstream/yolov5-ros源码**
+ 6. **通过download_engine.txt文本下载“number_v30.engnine”和“yolov5s.engine”引擎**
+ > 由于受到github上传容量限制
+>
+> `请通过以下百度网盘链接下载引擎文件夹engine_file(包含“number_v30.engine”和“yolov5s.engine”)：
+>链接: https://pan.baidu.com/s/1xzR8UdZWM2dk3iqGWDG46Q  密码: 4e4d`
+>
+>`或者
+>将yolov5-ros-deepstream/yolo5-ros文件夹下的引擎文件“number_v30.engine”和“yolov5s.engine”复制到本目录下`
+
+ 7. **编译yolov5-ros-deepstream/yolov5-ros源码**
  > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
 
  > CUDA_VER=10.2 make -C nvdsinfer_custom_impl_Yolo
 
- 7. **搭建自定义的ros-topic话题消息的工作空间**
--  将git clone 的文件夹cv-detect-ros/yolov5-ros-deepstream/boxes_ws复制到家目录下
+ 8. **搭建自定义的ros-topic话题消息的工作空间**
+ -  将git clone 的文件夹cv-detect-ros/yolov5-ros-deepstream/boxes_ws复制到家目录下
 
 > sudo cp -r ~/cv-detect-ros/yolov5-ros-deepstream/boxes_ws ~/
 
