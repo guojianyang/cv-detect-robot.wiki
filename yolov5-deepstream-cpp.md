@@ -151,6 +151,7 @@
 
 ###  ２.运行yolov5s.engine引擎测试视频文件夹video内的视频文件内的视频
 > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
+
 > deepstream-app -c deepstream_app_config.txt
 ###  3.YOLOv5 USB摄像头视频测试命令
 > deepstream-app -c source1_usb_dec_infer_yolov5.txt
