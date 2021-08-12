@@ -76,7 +76,7 @@
 若能生成相关engine引擎并启动视频流检测，则说明DeepStream SDK安装成功,如下图所示：
 ![guo](https://img-blog.csdnimg.cn/20210728142452372.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)![enter image description here](https://img-blog.csdnimg.cn/20210728142507966.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
 ***
-## 三、从github克隆`cv-detect-ros`项目，并将本人设计好的`yolov5-ros-deepstream`子项目的相关子文件夹拷贝到相应目录下进行编译
+## 三、从github克隆`cv-detect-ros`项目，并将本人设计好的`yolov5-deepstream-python`子项目的相关子文件夹拷贝到相应目录下进行编译
 
  1. **从github克隆`cv-detect-ros`项目**（建议在搭建梯子的环境下进行git clone）
  > 先按　`ctrl + alt +t` 进入终端（默认克隆的文件在家目录下）
@@ -86,8 +86,8 @@
  2. **首先对我们所要操作的文件夹赋予权限**
 
 > sudo chmod -R 777 /opt/nvidia/deepstream/deepstream-5.0/sources/
- 3. **再拷贝cv-detect-ros/yolov5-ros-deepstream/yolov5-ros文件夹到opt/nvidia/deepstream/deepstream-5.０/sources/**
->sudo cp ~/cv-detect-ros/yolov5-ros-deepstream/yolov5-ros /opt/nvidia/deepstream/deepstream-5.０/sources/
+ 3. **再拷贝cv-detect-ros/yolov5-deepstream-python/yolov5-ros文件夹到opt/nvidia/deepstream/deepstream-5.０/sources/**
+>sudo cp ~/cv-detect-ros/yolov5-deepstream-python/yolov5-ros /opt/nvidia/deepstream/deepstream-5.０/sources/
  4. **然后进入拷贝的目标文件夹 /opt/nvidia/deepstream/deepstream-5.０/sources/**
  > cd /opt/nvidia/deepstream/deepstream-5.0/sources
 
@@ -95,13 +95,12 @@
 
 > 链接: https://pan.baidu.com/s/1V_AftufqGdym4EEKJ0RnpQ  密码: fr8u
  5. **yolov5-ros文件夹下的内容如下图所示：**
-- **备注**：生成number_v30.engine引擎文件的原模型number_v30.pt文件放于以下链接中，因为引擎文件在非同一硬件平台可能会出现问题，如项目中自带的引擎文件运行报错，可通过number_v30.pt生成新的number_v30.engine引擎文件。
-链接: https://pan.baidu.com/s/1DlCddhAIzpLGPwzV_c8_-w  密码: pk1b
+
 
  ![yolov5-ros-deepstream-dir](https://img-blog.csdnimg.cn/2021073014310356.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
  - 文件夹下内容相关解释如下:
 
->vdsinfer_custom_impl_Yolo--------------------------存放yolov5-ros-deepstream子项目的源码及被编译文件夹
+>vdsinfer_custom_impl_Yolo--------------------------存放yolov5-deepstream-python子项目的源码及被编译文件夹
 
 >client_ros.py-------------------------------------------存放python版本的发布目标检测数据的ros节点
 
@@ -134,34 +133,23 @@
 >`或者
 >将yolov5-ros-deepstream/yolo5-ros文件夹下的引擎文件“number_v30.engine”和“yolov5s.engine”复制到本目录下`
 
+- **备注**：生成number_v30.engine引擎文件的原模型number_v30.pt文件放于以下链接中，因为引擎文件在非同一硬件平台可能会出现问题，如项目中自带的引擎文件运行报错，可通过number_v30.pt生成新的number_v30.engine引擎文件。
+链接: https://pan.baidu.com/s/1DlCddhAIzpLGPwzV_c8_-w  密码: pk1b
 
- ７. **编译yolov5-ros-deepstream/yolov5-ros源码**
+
+ ７. **编译yolov5-deepstream-python/yolov5-ros源码**
  > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
 
  > CUDA_VER=10.2 make -C nvdsinfer_custom_impl_Yolo
 
- ８. **搭建自定义的ros-topic话题消息的工作空间**
- ９.  将git clone 的文件夹cv-detect-ros/yolov5-ros-deepstream/boxes_ws复制到家目录下
 
-> sudo cp -r ~/cv-detect-ros/yolov5-ros-deepstream/boxes_ws ~/
-
--  进入boxes_ws文件夹，并编译ros工作空间
-> cd ~/boxes_ws
-
-> rm -r build devel
- 
-> catkin_make
-- 将boxes_ws工作空间添加环境变量
-> sudo gedit .bashrc
-
-> 打开.bashrc文件后，将`source ~/boxes_ws/devel/setup.bash`添加进去
 
 ##  四、运行测试
 ###  １.运行number_v30.engine引擎测试视频文件夹video内的视频文件内的视频
 > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
 > deepstream-app -c deepstream_app_number_sv30.txt
 - 正常运行`number_v30.engine`引擎后，会出现实时检测数字的视频流，在命令框里可看到运行帧率(FPS)
-- 启动 client.py脚本读取目标检测数据并打印出来
+- 启动 client.py脚本读取目标检测数据并打印出来(建议使用python2做运行 client.py)
 > python2 client.py
 > 正常运行时如下图所示：
 ![enter image description here](https://img-blog.csdnimg.cn/20210730113208984.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
@@ -169,7 +157,6 @@
 ###  ２.运行yolov5s.engine引擎测试视频文件夹video内的视频文件内的视频
 > cd /opt/nvidia/deepstream/deepstream-5.0/sources/yolov5-ros
 > deepstream-app -c deepstream_app_config.txt
-- ros的接入与（１）中一样
 ###  3.YOLOv5 USB摄像头视频测试命令
 > deepstream-app -c source1_usb_dec_infer_yolov5.txt
 ###  4.YOLOv5 CSI 摄像头视频测试命令
