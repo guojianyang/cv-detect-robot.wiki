@@ -145,7 +145,9 @@
 - 正常运行`number_v30.engine`引擎后，会出现实时检测数字的视频流，在命令框里可看到运行帧率(FPS)
 - 编译yolov5_tensor.cpp后，运行即可
 > g++ yolov5_tensor.cpp -o yolov5_tensor
+
 > ./yolov5_tensor
+
 看到如下画面，说明运行成功：
 ![enter image description here](https://img-blog.csdnimg.cn/20210730113220564.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
 
