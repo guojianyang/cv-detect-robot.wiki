@@ -1,3 +1,4 @@
+#   `English Version`------>Please enter[CDR project English version](https://github.com/guojianyang/cv-detect-robot)
 #  CDR(cv-detect-robot)项目介绍
 **CDR项目立项宗旨**：高性能视觉检测及其相关算法赋能机器人行业，搭建起技术落地的桥梁。
 > （ **备注(1)**）:已接入本项目的`yolov5-ros-deepstream`已做好了ROS系统的适配，待相关软硬件环境搭建好后即可直接调用已定义好的ros话题消息获取目标检测实时数据。
