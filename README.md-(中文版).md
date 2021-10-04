@@ -1,3 +1,4 @@
+![enter image description here](https://img-blog.csdnimg.cn/8109430661b34b37b41412595a0acd10.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
 #   `English Version`------>Please enter[CDR project English version](https://github.com/guojianyang/cv-detect-robot)
 #  CDR(cv-detect-robot)项目介绍
 **CDR项目立项宗旨**：高性能视觉检测及其相关算法赋能机器人行业，搭建起技术落地的桥梁。
