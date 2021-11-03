@@ -11,6 +11,8 @@
 - deepstream  5.1
 ##  相关资源百度云盘链接如下：
 链接：https://pan.baidu.com/s/1uRdl1Z6jUQXZyhmFKPmj5w　　提取码：3dS0
+如下图所示：
+![enter image description here](https://img-blog.csdnimg.cn/e9bd7814a70240d4b8256b73a890e0ac.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
 
 ##  一、安装ROS操作系统
 **备注**：（以下操作最好在搭建梯子或者更换国内源的情况下进行，否则下载速度很慢）
@@ -34,7 +36,7 @@
 ![enter image description here](https://img-blog.csdnimg.cn/20210728132459897.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
 ***
 ##  二、安装DeepStream on TX2(Jetpack 4.5.1)
-(**备注**):若使用SDKManager软件对TX2进行刷机，且刷入系统时选择了DeepStream 5.0选项，便会自动安装		DeepStream，无需进行以下手动安装。
+(**备注**):若使用SDKManager软件对TX2进行刷机，且刷入系统时选择了DeepStream 5.１选项，便会自动安装		DeepStream，无需进行以下手动安装。
 ###  １．安装依赖
 执行下面命令来安装需要的软件包：
 
@@ -51,6 +53,7 @@
 ###  ２．安装 DeepStream SDK
 
  （１）进入[官方DeepStream SDK](https://developer.nvidia.com/embedded/deepstream-on-jetson-downloads-archived)选择`DeepStream 5.1 for Jetson`并下载(Jetpack 4.5.1 向下兼容)
+ （**备注**）：也可在本人提供**相关资源百度云盘链接**中下载deepstream_sdk_5.1_jetson.tbz2文件包
 ![enter image description here](https://img-blog.csdnimg.cn/9c5c7cd9a99b434db493350a0d207638.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
 
  （２）下载后得到压缩文件`deepstream_sdk_5.1_jetson.tbz2`，输入以下命令以提取并安装DeepStream SDK:
@@ -141,7 +144,7 @@
 	
 
  5. 生成yolox的TensorRT engine 文件（必须在同一jetson nano 上完成！！！）
-	- 从百度网盘拷贝yolox_s.onnx、yolox_tiny.onnx、yolox_nano.onnx到Jetson Nano上，可放置于home目录下，并依次执行	   以下命令：
+	- 从**相关资源百度云盘链接**中将yolox_s.onnx、yolox_tiny.onnx、yolox_nano.onnx到Jetson Nano上，可放置于home目录下，并依次执行	   以下命令：
 		> onnx2trt yolox_s.onnx -o yolox_s.engine
 		
 		> onnx2trt yolox_tiny.onnx -o yolox_tiny.engine
@@ -163,16 +166,17 @@
 > sudo chmod -R 777 /opt/nvidia/deepstream/deepstream-5.1/sources/
 
 3.  **再拷贝cv-detect-ros/yolox-ros-deepstream/yolox-ros文件夹到opt/nvidia/deepstream/deepstream-5.1/sources/**
+yolox-ros中的文件内容如下图所示：
+![enter image description here](https://img-blog.csdnimg.cn/2c11fb5e4f0249468a3c6a7e6106f21e.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
 
 > sudo cp ~/cv-detect-ros/yolox-ros-deepstream/yolox-ros /opt/nvidia/deepstream/deepstream-5.1/sources/
 
-4.  **拷贝yolox、yolox-tiny和yolox-nano的engine文件到opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros**
+4.  **拷贝步骤（三）中生成的yolox、yolox-tiny和yolox-nano的engine文件到opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros**
 > cp ~/yolox_s.engine /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros
 
 > cp ~/yolox_tiny.engine /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros
 
 >cp ~/yolox_nano.engine /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros
-
  
 
  5. **编译**
@@ -185,15 +189,57 @@
 	    static const int INPUT_W = 416; //640;
 	    static const int INPUT_H = 416; //640;
 	然后在进行编译
+  6. **搭建自定义的rostpoic话题消息的工作空间boxes_ws，建立ros接口**
+  - 将git clone 的文件夹cv-detect-ros/yolovx-ros-deepstream/boxes_ws复制到home目录下
+  > sudo cp -r ~/cv-detect-ros/yolox-ros-deepstream/boxes_ws ~/
+  - 进入boxes_ws文件夹，编译ros工作空间
+  > cd ~/boxes_ws
+
+  - boxes_ws目录下若有 build和devel文件,则需删除后再编译,否则无需执行本步骤
+  > rm -r build devel 
+  - 编译
+  > catkin_make
+  - 编译成功后，需将boxes_ws工作空间添加环境变量
+  > sudo gedit .bashrc
+
+  > echo  "source ~/boxes_ws/devel/setup.bash" >> ~/.bashrc
+
+  > source ~/.bashrc
+  - 将src下功能包darknet_ros_msgs建立软连接至/opt/nvidia/deepstream/deepstream-5.1/sources/yolovx-ros/目录下
+  > cd ~/boxes_ws/src 
+  > ln -s ~/boxes_ws/src/ darknet_ros_msgs  /opt/nvidia/deepstream/deepstream-5.1/sources/yolovx-ros/
+  - 测试ros接口是否成功建立
+  > cd /opt/nvidia/deepstream/deepstream-5.1/sources/yolovx-ros/
+  
+	  在当前目录终端下运行`python2`(一定要python2),并导入以下功能包：
+  
+  >  from darknet_ros_msgs.msg import BoundingBox_tensor,BoundingBoxes_tensor
+  
+       若以上导入没有报错，则说明ros接口创建成功！！！  
+  
 
 ##  五、落地部署测试
 - 测试推理视频文件
+  
+  - 启动检测程序(启动成功后会出现检测画面)
 
-	    cd /opt/nvidia/deepstream/deepstream-5.1/sources/YOLOX-deepstream
+	    cd /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros
 	    
 	    deepstream-app -c deepstream_app_config.txt
+
+  - 将yolox-ros-deepstream中的client_ros.py文件复制到/opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros/中
+	  > cp -r ~/cv-detect-ros/yolox-ros-deepstream/client_ros.py /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros/
+  - `ctrl + alt +t` 新建终端，启动`roscore`
+	  > roscore
+  - 再`ctrl + alt +t`新建一个终端,并进入目录/opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros/
+	  > cd /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros/
+	  > python2 client_ros.py
+  - client_ros.py文件启动后，检测到的目标数据以topic的形式发布出来，可通过订阅话题`boundingboxes_tensor`实时查看目标检测的数据
+  - 如下图所示：
+  ![enter image description here](https://img-blog.csdnimg.cn/8e09705f3d254048b1eefaee4f211c0d.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
+	    
 - USB摄像头视频测试
-	- 摄像头简单检测指令:
+	- 摄像头简单检测指令(ros的接入与上述一样):
 	
 		    ls /dev/video*
 	- 安装v4l-utils工具:
@@ -214,7 +260,7 @@
 
 		    deepstream-app -c source1_usb_dec_infer_yolox.txt
 
-- CSI摄像头视频测试
+- CSI摄像头视频测试(ros的接入与上述一样)：
 
 	    deepstream-app -c source1_csi_dec_infer_yolox.txt
 
