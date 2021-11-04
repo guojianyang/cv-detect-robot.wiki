@@ -151,7 +151,8 @@
 
 		>onnx2trt yolox_nano.onnx -o yolox_nano.engine
 		
-		若要自己生成.onnx文件，需要电脑上完成，详细过程请加微信`17370042325`,进入CDR技术交流微信群获相关信息
+		若要自己生成.onnx文件，请进入以下链接：
+		[yolox导出onnx](https://blog.csdn.net/weixin_46438576/article/details/121138774)
  
 
 ## 四、从github克隆`cv-detect-ros`项目，并将本人设计好的`yolox-ros-deepstream`子项目的相关子文件夹拷贝到相应目录下进行编译
