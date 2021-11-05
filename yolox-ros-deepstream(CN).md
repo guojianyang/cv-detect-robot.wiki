@@ -178,6 +178,15 @@ yolox-ros中的文件内容如下图所示：
 > cp ~/yolox_tiny.engine /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros
 
 >cp ~/yolox_nano.engine /opt/nvidia/deepstream/deepstream-5.1/sources/yolox-ros
+
+  - 以上三个引擎文件相关信息如下：
+  
+	| 文件名称  | 文件大小(M)  | 帧率(FPS)  |
+	| ------------ | ------------ | ------------ |
+	|  yolox_s.engine  | 64  | 4-5 |
+	|  yolox_nano  | 6 | 16-17  |
+	|  yolox_tiny  | 37.5  | 13-14  |
+ 
  
 
  5. **编译**
