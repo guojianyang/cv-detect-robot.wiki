@@ -10,7 +10,8 @@
 - OpenCV  4.1.1
 - deepstream  5.1
 ##  相关资源百度云盘链接如下：
-链接：https://pan.baidu.com/s/1uRdl1Z6jUQXZyhmFKPmj5w　　提取码：3dS0
+链接: https://pan.baidu.com/s/1SFwk4iSxwLZmOUcp4mqJUg  密码: 0l0u
+
 如下图所示：
 ![enter image description here](https://img-blog.csdnimg.cn/e9bd7814a70240d4b8256b73a890e0ac.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
 
