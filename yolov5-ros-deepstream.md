@@ -63,6 +63,7 @@
 > cd /opt/nvidia/deepstream/deepstream-5.０/sources/objectDetector_Yolo
  - 执行编译命令
 >`sudo  CUDA_VER=10.2 make -C nvdsinfer_custom_impl_Yolo`
+
 	出现如下图所示结果，说明编译成功：
 ![enter image description here](https://img-blog.csdnimg.cn/20210728140820363.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NjQzODU3Ng==,size_16,color_FFFFFF,t_70)
 
@@ -70,6 +71,7 @@
 执行以下命令（下载yolov3-tiny.cfg和yolov3-tiny.weights）：
 
 > sudo ./prebuild.sh
+-若不想通过./prebuild命令下载，可使用网盘链接下载：https://pan.baidu.com/s/1t3BnxNSDiMDPiPqaaRljMQ?pwd=7LYD    提取码：7LYD
 - 执行命令：
 > deepstream-app -c deepstream_app_config_yoloV3_tiny.txt
 
