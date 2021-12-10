@@ -71,6 +71,7 @@
 执行以下命令（下载yolov3-tiny.cfg和yolov3-tiny.weights）：
 
 > sudo ./prebuild.sh
+
 -若不想通过./prebuild命令下载，可使用网盘链接下载：https://pan.baidu.com/s/1t3BnxNSDiMDPiPqaaRljMQ?pwd=7LYD    提取码：7LYD
 - 执行命令：
 > deepstream-app -c deepstream_app_config_yoloV3_tiny.txt
