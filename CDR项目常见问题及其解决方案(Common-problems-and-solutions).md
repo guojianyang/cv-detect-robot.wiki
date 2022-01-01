@@ -57,3 +57,6 @@
 
 ### Attention 7
 - 该项目目前只能针对英伟达的jetson系列平台，包含（jetson TX2, jetson Nano，jetson Xavier NX，jetson AGX Xavier等），后续会推出X_86平台上的部署方案
+
+### Attention 8
+- wts文件不要在jetson主板上生成(在电脑上生成)，否则识别精度会大幅度降低(相当于yolov3-tiny的精度)
