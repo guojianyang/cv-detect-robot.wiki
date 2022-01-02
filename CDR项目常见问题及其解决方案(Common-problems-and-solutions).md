@@ -28,6 +28,7 @@
 - 解决方案：
   - 若是第一种原因，则需对sources文件重新赋予读写权限，使用`sudo chmod -R 777`指令，或直接在` deepstream-app -c deepstream_app_number_sv30.txt` 指令前面加` sudo`。
   - 若是第二种原因，则需仔细在` nvdsparsebbox_Yolo.cpp`文件中核对涉及`internal_memory.txt`文件的绝对路径的地方。
+  - 或者运行`CUDA_VER=10.2 make -C nvdsinfer_custom_impl_Yolo`重新编译一次
 
 
 ****
