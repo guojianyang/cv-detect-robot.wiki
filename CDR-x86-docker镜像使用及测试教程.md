@@ -1,5 +1,5 @@
 # 一、CDR-x86-docker镜像使用及测试教程：
-  （备注）：有效下载链接请联系微信群主(17370042325)获取，x_86版本的镜像需配合安培(Ampere)架构NVIDIA显卡使用(30系列显卡均属安培架构),需先在x_86宿主机上安装显卡驱动。
+  （备注）：强烈推荐使用docker pull拉取镜像，有问题可联系微信群主(17370042325)，x_86版本的镜像需配合安培(Ampere)架构NVIDIA显卡使用(30系列显卡均属安培架构),需先在x_86宿主机上安装显卡驱动。
 ##  1.根据如下链接下载`CDR-v4.0.tar`镜像文件：
 - 链接:`http://112.74.111.51:1212/down/Dcyn8UvJ81Lg` 提取码:`Z78Din`,如下图：
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/d5849d11d71946a3b5796e29a1ac36d8.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
@@ -9,7 +9,9 @@
 	    [ubuntu安装nvidia-docker2](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#nvidia-drivers)
 - 在镜像文件所在目录下，右键打开终端命令行
 - 运行docker镜像加载命令(大致需5分钟左右加载完成)：
-  > docker load -i  CDR-v4.0.tar  
+  > docker load -i  CDR-v4.0.tar
+  >   
+   -（备注）： 若使用docker pull拉取的镜像，以上步骤省略！！！
  	- 加载完成后可通过在终端输入`docker images`查看已加载的镜像，如下图：
  	![在这里插入图片描述](https://img-blog.csdnimg.cn/3ecb7ff428574a148c3139100a476feb.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBA6YOt5bu65rSL,size_20,color_FFFFFF,t_70,g_se,x_16)
 
